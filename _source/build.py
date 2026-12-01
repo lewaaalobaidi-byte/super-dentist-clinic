@@ -148,7 +148,7 @@ def page(filename, titles, desc, body, active="", video=False, head_extra="", sc
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <!-- Pre-built Tailwind CSS. If you add new Tailwind classes, styles.css must be rebuilt. -->
-<link rel="stylesheet" href="styles.css?v=51">
+<link rel="stylesheet" href="styles.css?v=52">
 {head_extra}
 </head>
 <body class="pb-[76px] md:pb-0 antialiased relative selection:bg-navyBlue selection:text-white font-sans {body_cls}">
@@ -160,7 +160,7 @@ def page(filename, titles, desc, body, active="", video=False, head_extra="", sc
 {FOOTER}
 {MOBILE_CTA}
 {scripts}
-<script src="site.js?v=51"></script>
+<script src="site.js?v=52"></script>
 <!-- AI Assistant Chat Widget -->
 <script src="https://app.aiassist.chat/widget.js" data-site-id="82ca7860-756f-42e5-a851-264dc3e4ab57" data-api-url="https://engine.aiassist.chat" async></script>
 </body>
@@ -512,33 +512,71 @@ def build_gallery():
    2. Add one line per case below.  cat = hollywood | implants | cosmetic | orthodontics | whitening
    3. Before and after photos should be taken from the same angle and cropped to the same size (4:3 works best).
    IMPORTANT: only use photos the patient has agreed in writing to publish.
-   The 5 lines below are examples: they show grey boxes until the real photos exist.
-   Replace them with real cases (or delete them). */
+   A case can also be ONE ready-made before/after picture: { photo: 'gallery/case-01.jpg' }
+   (optionally with cat and caption). Those show as photos that open full size when tapped. */
 window.CASES = [
-  { cat: 'hollywood',    before: 'gallery/hollywood-1-before.jpg',    after: 'gallery/hollywood-1-after.jpg',
-    caption: { ar: 'ابتسامة هوليود - فينير', en: 'Hollywood Smile - veneers', ku: 'خەندەی هۆلیوود - ڤینیر' } },
-  { cat: 'orthodontics', before: 'gallery/ortho-1-before.jpg',        after: 'gallery/ortho-1-after.jpg',
-    caption: { ar: 'تقويم الأسنان', en: 'Orthodontic treatment', ku: 'ڕاستکردنەوەی ددان' } },
-  { cat: 'whitening',    before: 'gallery/whitening-1-before.jpg',    after: 'gallery/whitening-1-after.jpg',
-    caption: { ar: 'تبييض بالليزر', en: 'Laser whitening', ku: 'سپیکردنەوە بە لێزەر' } },
-  { cat: 'implants',     before: 'gallery/implants-1-before.jpg',     after: 'gallery/implants-1-after.jpg',
-    caption: { ar: 'زراعة الأسنان', en: 'Dental implants', ku: 'چاندنی ددان' } },
-  { cat: 'cosmetic',     before: 'gallery/cosmetic-1-before.jpg',     after: 'gallery/cosmetic-1-after.jpg',
-    caption: { ar: 'تجميل الأسنان', en: 'Cosmetic bonding', ku: 'جوانکاری ددان' } }
+  { photo: 'gallery/case-01.jpg', w: 879, h: 690 },
+  { photo: 'gallery/case-02.jpg', w: 879, h: 685 },
+  { photo: 'gallery/case-03.jpg', w: 879, h: 886 },
+  { photo: 'gallery/case-04.jpg', w: 882, h: 501 },
+  { photo: 'gallery/case-05.jpg', w: 703, h: 868 },
+  { photo: 'gallery/case-06.jpg', w: 718, h: 867 },
+  { photo: 'gallery/case-07.jpg', w: 891, h: 688 },
+  { photo: 'gallery/case-08.jpg', w: 880, h: 661 },
+  { photo: 'gallery/case-09.jpg', w: 868, h: 786 },
+  { photo: 'gallery/case-10.jpg', w: 816, h: 783 },
+  { photo: 'gallery/case-11.jpg', w: 697, h: 874 },
+  { photo: 'gallery/case-12.jpg', w: 876, h: 517 },
+  { photo: 'gallery/case-13.jpg', w: 862, h: 858 },
+  { photo: 'gallery/case-14.jpg', w: 682, h: 859 },
+  { photo: 'gallery/case-15.jpg', w: 834, h: 450 },
+  { photo: 'gallery/case-16.jpg', w: 700, h: 832 },
+  { photo: 'gallery/case-17.jpg', w: 718, h: 733 },
+  { photo: 'gallery/case-18.jpg', w: 676, h: 859 },
+  { photo: 'gallery/case-19.jpg', w: 703, h: 715 },
+  { photo: 'gallery/case-20.jpg', w: 697, h: 831 },
+  { photo: 'gallery/case-21.jpg', w: 688, h: 876 },
+  { photo: 'gallery/case-22.jpg', w: 700, h: 834 },
+  { photo: 'gallery/case-23.jpg', w: 706, h: 876 },
+  { photo: 'gallery/case-24.jpg', w: 690, h: 853 },
+  { photo: 'gallery/case-25.jpg', w: 684, h: 865 },
+  { photo: 'gallery/case-26.jpg', w: 705, h: 882 },
+  { photo: 'gallery/case-27.jpg', w: 678, h: 858 },
+  { photo: 'gallery/case-28.jpg', w: 714, h: 870 },
+  { photo: 'gallery/case-29.jpg', w: 714, h: 880 },
+  { photo: 'gallery/case-30.jpg', w: 661, h: 786 },
+  { photo: 'gallery/case-31.jpg', w: 697, h: 892 },
+  { photo: 'gallery/case-32.jpg', w: 655, h: 784 },
+  { photo: 'gallery/case-33.jpg', w: 697, h: 834 },
+  { photo: 'gallery/case-34.jpg', w: 703, h: 831 },
+  { photo: 'gallery/case-35.jpg', w: 702, h: 832 },
+  { photo: 'gallery/case-36.jpg', w: 703, h: 832 },
+  { photo: 'gallery/case-37.jpg', w: 708, h: 834 },
+  { photo: 'gallery/case-38.jpg', w: 702, h: 832 },
+  { photo: 'gallery/case-39.jpg', w: 705, h: 829 },
+  { photo: 'gallery/case-40.jpg', w: 703, h: 834 },
+  { photo: 'gallery/case-41.jpg', w: 702, h: 828 },
+  { photo: 'gallery/case-42.jpg', w: 868, h: 826 },
+  { photo: 'gallery/case-43.jpg', w: 873, h: 816 },
+  { photo: 'gallery/case-44.jpg', w: 864, h: 868 },
+  { photo: 'gallery/case-45.jpg', w: 691, h: 859 }
 ];
 </script>'''
     body = page_header(t('نتائج <span class="text-deepBlue">قبل وبعد</span>', 'Before <span class="text-deepBlue">&amp; After</span>', 'ئەنجامی <span class="text-deepBlue">پێش و دوای</span>'),
-                       t("اسحب الخط لترى الفرق. جميع الصور لمرضى حقيقيين وبموافقتهم.", "Drag the line to see the difference. All photos are of real patients, shared with their permission.", "هێڵەکە ڕابکێشە بۆ بینینی جیاوازی. هەموو وێنەکان هی نەخۆشی ڕاستەقینەن و بە ڕەزامەندی خۆیان.")) + f'''
+                       t("نتائج حقيقية لمرضى العيادة. اضغط على أي صورة لتكبيرها.", "Real results from our patients. Tap any photo to see it full size.", "ئەنجامی ڕاستەقینەی نەخۆشەکانمان. کرتە لە هەر وێنەیەک بکە بۆ گەورەکردنی.")) + f'''
 <section class="pb-12">
   <div class="max-w-7xl mx-auto px-4 md:px-6">
     <div id="gallery-filters" class="flex flex-wrap justify-center gap-2 mb-8">{btns}</div>
-    <div id="gallery-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    <div id="gallery-grid" class="columns-1 sm:columns-2 lg:columns-3 gap-6"></div>
     <div id="gallery-empty" class="hidden card rounded-[20px] max-w-xl mx-auto text-center p-8 space-y-2"><i class="fa-regular fa-images text-3xl text-cyan-600" aria-hidden="true"></i><p class="font-semibold text-navyBlue text-lg">{t("نضيف صور الحالات قريباً.", "Patient results are being added soon.", "بەم زووانە وێنەی حاڵەتەکان زیاد دەکەین.")}</p><p class="text-slate-500">{t("اطلب رؤية نتائج حالات مشابهة لحالتك عبر واتساب.", "Ask us on WhatsApp to see results for cases like yours.", "لە واتسئاپ داوای بینینی ئەنجامی حاڵەتی هاوشێوە بکە.")}</p></div>
     <div class="text-center mt-10">
       {wa_btn("مرحباً، رأيت نتائج قبل وبعد وأود حجز استشارة", "Hello, I saw your before & after results and I'd like to book a consultation", "سڵاو، ئەنجامی پێش و دوایم بینی و دەمەوێت نۆرەی ڕاوێژ بگرم", t("احجز استشارتك", "Book your consultation", "نۆرەی ڕاوێژ بگرە"))}
     </div>
   </div>
-</section>'''
+</section>
+<div id="lightbox" class="hidden fixed inset-0 z-[60] bg-black/85 items-center justify-center p-4 cursor-zoom-out">
+  <img id="lightbox-img" src="" alt="" class="max-w-full max-h-full rounded-2xl">
+</div>'''
     page("gallery.html",
          {"ar": "قبل وبعد | عيادة سوبر دينتست", "en": "Before & After | Super Dentist Clinic", "ku": "پێش و دوای | کلینیکی سوپەر دێنتست"},
          "صور قبل وبعد لمرضى عيادة سوبر دينتست في أربيل: ابتسامة هوليود، تقويم، زراعة وتبييض الأسنان.",

@@ -305,6 +305,7 @@
     var buttons = document.querySelectorAll('.filter-btn');
     var bar = document.getElementById('gallery-filters');
     Promise.all((window.CASES || []).map(function (c) {
+      if (c.photo) return Promise.resolve(c);   // ready-made before/after picture: no probing, loads lazily
       return Promise.all([probe(c.before), probe(c.after)]).then(function (r) { return r[0] && r[1] ? c : null; });
     })).then(function (found) {
       var cases = found.filter(Boolean);
@@ -313,14 +314,30 @@
         var cat = b.getAttribute('data-cat');
         if (cat !== 'all' && !cases.some(function (c) { return c.cat === cat; })) b.classList.add('hidden');
       });
-      if (bar) bar.classList.toggle('hidden', cases.length === 0);
+      var catsUsed = cases.filter(function (c) { return c.cat; }).length;
+      if (bar) bar.classList.toggle('hidden', cases.length === 0 || catsUsed === 0);
       function show(cat) {
         grid.innerHTML = '';
         var shown = cases.filter(function (c) { return cat === 'all' || c.cat === cat; });
         shown.forEach(function (c) {
           var fig = document.createElement('figure');
-          fig.className = 'card rounded-[20px] p-3';
-          fig.appendChild(makeSlider(c));
+          if (c.photo) {
+            fig.className = 'ba-photo card rounded-[20px] p-2 mb-6 break-inside-avoid';
+            var btn = document.createElement('button'); btn.type = 'button';
+            btn.className = 'block w-full overflow-hidden rounded-2xl cursor-zoom-in';
+            btn.setAttribute('aria-label', 'Before and after photo');
+            var im = document.createElement('img');
+            im.src = c.photo; im.loading = 'lazy'; im.decoding = 'async';
+            im.alt = 'Before and after - Super Dentist Clinic';
+            if (c.w && c.h) { im.width = c.w; im.height = c.h; }
+            im.className = 'w-full h-auto block transition-transform duration-500 hover:scale-[1.03]';
+            btn.appendChild(im);
+            btn.addEventListener('click', function () { openLightbox(c.photo, im.alt); });
+            fig.appendChild(btn);
+          } else {
+            fig.className = 'card rounded-[20px] p-3 mb-6 break-inside-avoid';
+            fig.appendChild(makeSlider(c));
+          }
           if (c.caption) {
             var cap = document.createElement('figcaption');
             cap.className = 'px-2 pt-3 pb-1 font-semibold text-navyBlue';
@@ -348,7 +365,22 @@
     });
   }
 
-  // ---------- Clinic tour + lightbox ----------
+  // ---------- Shared lightbox (tour + gallery) ----------
+  function openLightbox(src, alt) {
+    var box = document.getElementById('lightbox'), img = document.getElementById('lightbox-img');
+    if (!box || !img) return;
+    img.src = src; img.alt = alt || '';
+    box.classList.remove('hidden'); box.classList.add('flex');
+  }
+  function initLightbox() {
+    var box = document.getElementById('lightbox');
+    if (!box) return;
+    var close = function () { box.classList.add('hidden'); box.classList.remove('flex'); };
+    box.addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  }
+
+  // ---------- Clinic tour ----------
   function renderTour() {
     var grid = document.getElementById('tour-grid');
     var photos = window.TOUR || [];
@@ -390,12 +422,6 @@
     crystalizeAll(grid);
     });
 
-    if (box) {
-      box.addEventListener('click', function () { box.classList.add('hidden'); box.classList.remove('flex'); });
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') { box.classList.add('hidden'); box.classList.remove('flex'); }
-      });
-    }
   }
 
   // ---------- Phone booking bar ----------
@@ -627,6 +653,7 @@
   renderReviews();
   renderGallery();
   renderTour();
+  initLightbox();
   changeLang(saved);
   initMenu();
   initCards();
