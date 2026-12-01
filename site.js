@@ -281,7 +281,7 @@
     fallback(after); fallback(before);
 
     var line = document.createElement('div'); line.className = 'ba-line';
-    var knob = document.createElement('div'); knob.className = 'ba-knob'; knob.innerHTML = '<i class="fa-solid fa-arrows-left-right" aria-hidden="true"></i>';
+    var knob = document.createElement('div'); knob.className = 'ba-knob'; knob.innerHTML = '<svg class="ico" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true" focusable="false" style="height:1em;width:1.000em;vertical-align:-0.125em;overflow:visible"><path d="M406.6 374.6l96-96c12.5-12.5 12.5-32.8 0-45.3l-96-96c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224l-293.5 0 41.4-41.4c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3l96 96c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 288l293.5 0-41.4 41.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0z"/></svg>';
     line.appendChild(knob);
 
     var tagB = document.createElement('span'); tagB.className = 'ba-tag'; tagB.style.left = '10px';
@@ -422,6 +422,17 @@
     crystalizeAll(grid);
     });
 
+  }
+
+
+  // ---------- Footer map: load the Google Maps iframe only when it comes near the screen ----------
+  function initLazyMap() {
+    var fr = document.querySelector('iframe[data-src]');
+    if (!fr) return;
+    var go = function () { if (!fr.src) fr.src = fr.getAttribute('data-src'); };
+    if (!('IntersectionObserver' in window)) { go(); return; }
+    var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { go(); io.disconnect(); } }, { rootMargin: '300px' });
+    io.observe(fr);
   }
 
   // ---------- Phone booking bar ----------
@@ -654,6 +665,7 @@
   renderGallery();
   renderTour();
   initLightbox();
+  initLazyMap();
   changeLang(saved);
   initMenu();
   initCards();

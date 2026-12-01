@@ -1,6 +1,6 @@
 """Generates every page of the Super Dentist Clinic site into ./site/
 Run:  python3 build.py   then rebuild CSS with the Tailwind CLI."""
-import json, os
+import json, os, re
 from content import SERVICES, DOCTORS
 
 OUT = os.path.join(os.path.dirname(__file__), "site")
@@ -91,7 +91,7 @@ FOOTER = f'''
       <div class="flex flex-col">
         <!-- TODO: replace src with the official embed (Google Maps -> Share -> Embed a map) -->
         <div class="flex-1 min-h-[240px] md:min-h-[280px] rounded-2xl overflow-hidden border border-white/20 shadow-[0_12px_30px_-14px_rgba(0,0,0,.5)]">
-          <iframe src="https://maps.google.com/maps?q=Super+dentists+clinic+Erbil&t=&z=15&ie=UTF8&iwloc=&output=embed" title="Super Dentist Clinic location" width="100%" height="100%" style="border:0;min-height:240px" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <iframe data-src="https://maps.google.com/maps?q=Super+dentists+clinic+Erbil&t=&z=15&ie=UTF8&iwloc=&output=embed" title="Super Dentist Clinic location" width="100%" height="100%" style="border:0;min-height:240px" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
       </div>
       <div class="space-y-4">
@@ -146,9 +146,8 @@ def page(filename, titles, desc, body, active="", video=False, head_extra="", sc
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <!-- Pre-built Tailwind CSS. If you add new Tailwind classes, styles.css must be rebuilt. -->
-<link rel="stylesheet" href="styles.css?v=54">
+<link rel="stylesheet" href="styles.css?v=55">
 {head_extra}
 </head>
 <body class="pb-[76px] md:pb-0 antialiased relative selection:bg-navyBlue selection:text-white font-sans {body_cls}">
@@ -160,9 +159,9 @@ def page(filename, titles, desc, body, active="", video=False, head_extra="", sc
 {FOOTER}
 {MOBILE_CTA}
 {scripts}
-<script src="site.js?v=54"></script>
+<script src="site.min.js?v=55"></script>
 <!-- AI Assistant Chat Widget -->
-<script src="https://app.aiassist.chat/widget.js" data-site-id="82ca7860-756f-42e5-a851-264dc3e4ab57" data-api-url="https://engine.aiassist.chat" async></script>
+<script>(function(){{var d=0;function L(){{if(d)return;d=1;var s=document.createElement('script');s.src='https://app.aiassist.chat/widget.js';s.async=true;s.setAttribute('data-site-id','82ca7860-756f-42e5-a851-264dc3e4ab57');s.setAttribute('data-api-url','https://engine.aiassist.chat');document.body.appendChild(s);}}['scroll','pointerdown','pointermove','touchstart','keydown'].forEach(function(e){{addEventListener(e,L,{{once:true,passive:true}});}});addEventListener('load',function(){{setTimeout(L,7000);}});}})();</script>
 </body>
 </html>
 '''
@@ -645,6 +644,31 @@ window.TOUR = [
          body, active="tour.html", scripts=script)
 
 
+# ---------------------------------------------------------------- icons: Font Awesome <i> -> inline SVG
+ICON_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons")
+_FA_STYLES = {"fa-solid": "solid", "fa-regular": "regular", "fa-brands": "brands"}
+_ICON_RE = re.compile(r'<i class="([^"]*\bfa-[^"]*)"([^>]*)></i>')
+def fa_svg(classes, extra=""):
+    cls = classes.split()
+    style = next((_FA_STYLES[c] for c in cls if c in _FA_STYLES), "solid")
+    name = next(c[3:] for c in cls if c.startswith("fa-") and c not in _FA_STYLES)
+    rest = " ".join(c for c in cls if not c.startswith("fa-"))
+    src = open(os.path.join(ICON_DIR, style, name + ".svg"), encoding="utf-8").read()
+    vb = re.search(r'viewBox="([^"]+)"', src).group(1)
+    w, h = [float(x) for x in vb.split()[2:4]]
+    path = src[src.index(">", src.index("<svg")) + 1: src.rindex("</svg>")]
+    path = re.sub(r"<!--.*?-->", "", path, flags=re.S)
+    klass = ("ico " + rest).strip()
+    return (f'<svg class="{klass}" viewBox="{vb}" fill="currentColor" aria-hidden="true" focusable="false" '
+            f'style="height:1em;width:{w/h:.3f}em;vertical-align:-0.125em;overflow:visible"{extra}>{path}</svg>')
+def inline_icons():
+    for f in os.listdir(OUT):
+        if not f.endswith(".html"): continue
+        fp = os.path.join(OUT, f); html = open(fp, encoding="utf-8").read()
+        html = _ICON_RE.sub(lambda m: fa_svg(m.group(1), m.group(2).replace(' aria-hidden="true"', "")), html)
+        open(fp, "w", encoding="utf-8").write(html)
+
+
 if __name__ == "__main__":
-    build_home(); build_services(); build_doctors(); build_gallery(); build_tour()
+    build_home(); build_services(); build_doctors(); build_gallery(); build_tour(); inline_icons()
     print("\n".join(sorted(f for f in os.listdir(OUT) if f.endswith(".html"))))
