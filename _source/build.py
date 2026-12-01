@@ -148,7 +148,7 @@ def page(filename, titles, desc, body, active="", video=False, head_extra="", sc
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <!-- Pre-built Tailwind CSS. If you add new Tailwind classes, styles.css must be rebuilt. -->
-<link rel="stylesheet" href="styles.css?v=50">
+<link rel="stylesheet" href="styles.css?v=51">
 {head_extra}
 </head>
 <body class="pb-[76px] md:pb-0 antialiased relative selection:bg-navyBlue selection:text-white font-sans {body_cls}">
@@ -160,7 +160,7 @@ def page(filename, titles, desc, body, active="", video=False, head_extra="", sc
 {FOOTER}
 {MOBILE_CTA}
 {scripts}
-<script src="site.js?v=50"></script>
+<script src="site.js?v=51"></script>
 <!-- AI Assistant Chat Widget -->
 <script src="https://app.aiassist.chat/widget.js" data-site-id="82ca7860-756f-42e5-a851-264dc3e4ab57" data-api-url="https://engine.aiassist.chat" async></script>
 </body>
@@ -212,7 +212,6 @@ def build_home():
         "root-canal": ("fa-teeth-open", "#0F766E", "#99F6E4"),
         "pediatric-dentistry": ("fa-child-reaching", "#EA580C", "#FDE68A"),
         "laser-whitening": ("fa-sun", "#0284C7", "#E0F2FE"),
-        "xray-imaging": ("fa-x-ray", "#0B1D3A", "#7DD3FC"),
     }
     services = ""
     for s in SERVICES:
@@ -359,12 +358,7 @@ window.REVIEWS = [
       </div>
     </div>
 
-    <!-- Live Google reviews from Trustindex (replaces the manual list below while it loads correctly) -->
-    <div id="ti-widget" class="min-h-[1px]">
-      <script defer async src="https://cdn.trustindex.io/loader.js?2119ee586e95519c9796397d2c3"></script>
-    </div>
-
-    <!-- Backup: the manual reviews below show only if the Trustindex widget does not load -->
+    <!-- Real Google reviews, copied word for word (free; no widget subscription) -->
     <div id="reviews-wrap" class="hidden relative">
       <div id="reviews-track" class="flex gap-4 md:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 no-scrollbar"></div>
       <button type="button" id="rv-prev" aria-label="Previous" class="hidden md:flex absolute top-[45%] -translate-y-1/2 -start-5 w-11 h-11 rounded-full bg-white shadow-lg text-navyBlue items-center justify-center hover:bg-sky-50 text-xl font-bold"><i class="fa-solid fa-chevron-left rtl:rotate-180" aria-hidden="true"></i></button>
@@ -407,17 +401,6 @@ def build_services():
             for o in SERVICES if o["slug"] != s["slug"])
 
         ti = s["title"]
-        L = s.get("labels", {})
-        def head(key, ar, en, ku):
-            return tt(L[key]) if key in L else t(ar, en, ku)
-        types = ""
-        if s.get("types"):
-            cards = "".join(f'''<div class="card rounded-3xl p-6 md:p-7 flex flex-col gap-3">
-        <i class="fa-solid {ic} text-3xl text-deepBlue" aria-hidden="true"></i>
-        <h2 class="t-h3 font-semibold text-navyBlue">{tt(nm)}</h2>
-        <p class="font-normal text-slate-700 leading-relaxed">{tt(ds)}</p>
-      </div>''' for ic, nm, ds in s["types"])
-            types = f'<div class="grid md:grid-cols-3 gap-6">{cards}</div>'
         body = page_header(tt(ti), tt(s["intro"])) + f'''
 <section class="pb-10">
   <div class="max-w-5xl mx-auto px-4 md:px-6 space-y-6">
@@ -428,14 +411,13 @@ def build_services():
               t("احجز استشارة", "Book a consultation", "نۆرەی ڕاوێژ بگرە"))}
       {gallery_link}
     </div>
-    {types}
     <div class="grid md:grid-cols-2 gap-6">
       <div class="card rounded-3xl p-6 md:p-8">
-        <h2 class="t-h3 font-semibold text-navyBlue mb-4">{head("who", "لمن هذا العلاج؟", "Who is it for?", "ئەم چارەسەرە بۆ کێیە؟")}</h2>
+        <h2 class="t-h3 font-semibold text-navyBlue mb-4">{t("لمن هذا العلاج؟", "Who is it for?", "ئەم چارەسەرە بۆ کێیە؟")}</h2>
         <ul class="space-y-3">{li(s["who"])}</ul>
       </div>
       <div class="card rounded-3xl p-6 md:p-8">
-        <h2 class="t-h3 font-semibold text-navyBlue mb-4">{head("steps", "خطوات العلاج", "How it works", "هەنگاوەکانی چارەسەر")}</h2>
+        <h2 class="t-h3 font-semibold text-navyBlue mb-4">{t("خطوات العلاج", "How it works", "هەنگاوەکانی چارەسەر")}</h2>
         <ol class="space-y-3">{li(s["steps"], numbered=True)}</ol>
       </div>
       <div class="card rounded-3xl p-6 md:p-8">
@@ -443,7 +425,7 @@ def build_services():
         <p class="flex gap-3 items-start font-semibold text-slate-700"><i class="fa-regular fa-clock text-deepBlue mt-1" aria-hidden="true"></i>{tt(s["duration"])}</p>
       </div>
       <div class="card rounded-3xl p-6 md:p-8">
-        <h2 class="t-h3 font-semibold text-navyBlue mb-4">{head("after", "بعد العلاج", "Aftercare", "دوای چارەسەر")}</h2>
+        <h2 class="t-h3 font-semibold text-navyBlue mb-4">{t("بعد العلاج", "Aftercare", "دوای چارەسەر")}</h2>
         <ul class="space-y-3">{li(s["after"])}</ul>
       </div>
     </div>
