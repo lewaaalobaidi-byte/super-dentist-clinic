@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <!-- Pre-built Tailwind CSS. If you add new Tailwind classes, styles.css must be rebuilt. -->
-<link rel="stylesheet" href="styles.css?v=52">
+<link rel="stylesheet" href="styles.css?v=53">
 
 </head>
 <body class="pb-[76px] md:pb-0 antialiased relative selection:bg-navyBlue selection:text-white font-sans ">
@@ -75,15 +75,23 @@
 </section>
 <section class="pb-12">
   <div class="max-w-7xl mx-auto px-4 md:px-6 space-y-10">
-    <!-- OPTIONAL tour video: put clinic-tour.mp4 next to this page and remove the comment markers.
-    <div class="card rounded-[2rem] overflow-hidden">
-      <video controls playsinline preload="metadata" poster="tour/reception.jpg" class="w-full">
-        <source src="clinic-tour.mp4" type="video/mp4">
-      </video>
+    <div class="card rounded-[2rem] p-4 md:p-8 grid md:grid-cols-[minmax(0,380px)_1fr] gap-6 md:gap-10 items-center">
+      <div class="rounded-[1.5rem] overflow-hidden bg-black shadow-xl mx-auto w-full max-w-[380px]">
+        <video controls autoplay muted loop playsinline preload="metadata" poster="clinic-tour-poster.jpg" class="w-full h-auto block aspect-[720/1078]" aria-label="Clinic tour video">
+          <source src="clinic-tour.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="space-y-4 text-center md:text-start">
+        <h2 class="t-h2 font-bold text-navyBlue"><span class="lang-text lang-ar">جولة <span class="text-deepBlue">بالفيديو</span></span><span class="lang-text lang-en">Video <span class="text-deepBlue">tour</span></span><span class="lang-text lang-ku">گەشتی <span class="text-deepBlue">ڤیدیۆیی</span></span></h2>
+        <p class="t-lead text-slate-700"><span class="lang-text lang-ar">ادخل العيادة قبل زيارتك: الاستقبال، غرف العلاج الحديثة، الأشعة الرقمية وفريقنا أثناء العمل.</span><span class="lang-text lang-en">Step inside before you visit: our reception, modern treatment rooms, digital X-ray and our team at work.</span><span class="lang-text lang-ku">پێش سەردانەکەت بچۆ ژوورەوە: پێشوازی، ژوورە نوێکانی چارەسەر، تیشکی دیجیتاڵ و تیمەکەمان لە کاتی کاردا.</span></p>
+        <ul class="space-y-2 font-semibold text-navyBlue inline-block text-start">
+          <li>✓ <span class="lang-text lang-ar">أجهزة أشعة رقمية حديثة</span><span class="lang-text lang-en">Modern digital X-ray</span><span class="lang-text lang-ku">تیشکی دیجیتاڵی نوێ</span></li>
+          <li>✓ <span class="lang-text lang-ar">غرف علاج مريحة ونظيفة</span><span class="lang-text lang-en">Clean, comfortable treatment rooms</span><span class="lang-text lang-ku">ژووری چارەسەری پاک و ئاسوودە</span></li>
+          <li>✓ <span class="lang-text lang-ar">مفتوح 24/7، حتى للطوارئ</span><span class="lang-text lang-en">Open 24/7, emergencies included</span><span class="lang-text lang-ku">24/7 کراوەیە، تەنانەت بۆ فریاکەوتن</span></li>
+        </ul>
+      </div>
     </div>
-    -->
     <div id="tour-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-    <div id="tour-empty" class="hidden card rounded-[20px] max-w-xl mx-auto text-center p-8 space-y-2"><i class="fa-regular fa-images text-3xl text-cyan-600" aria-hidden="true"></i><p class="font-semibold text-navyBlue text-lg"><span class="lang-text lang-ar">صور العيادة قريباً.</span><span class="lang-text lang-en">Clinic photos coming soon.</span><span class="lang-text lang-ku">بەم زووانە وێنەی کلینیک.</span></p><p class="text-slate-500"><span class="lang-text lang-ar">شاهد الفيديو في الصفحة الرئيسية أو زرنا مباشرة.</span><span class="lang-text lang-en">Watch the video on our homepage, or come and visit.</span><span class="lang-text lang-ku">ڤیدیۆکە لە پەڕەی سەرەکی ببینە یان سەردانمان بکە.</span></p></div>
     <div class="card rounded-[2rem] p-6 md:p-10 grid md:grid-cols-[auto_1fr] gap-6 items-center">
       <i class="fa-solid fa-shield-virus text-5xl text-deepBlue" aria-hidden="true"></i>
       <div>
@@ -163,7 +171,7 @@ window.TOUR = [
   { src: 'tour/equipment.jpg',     caption: { ar: 'أحدث التجهيزات',   en: 'Modern equipment',   ku: 'نوێترین ئامێرەکان' } }
 ];
 </script>
-<script src="site.js?v=52"></script>
+<script src="site.js?v=53"></script>
 <!-- AI Assistant Chat Widget -->
 <script src="https://app.aiassist.chat/widget.js" data-site-id="82ca7860-756f-42e5-a851-264dc3e4ab57" data-api-url="https://engine.aiassist.chat" async></script>
 </body>
