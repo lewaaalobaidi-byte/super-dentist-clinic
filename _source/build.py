@@ -148,7 +148,7 @@ def page(filename, titles, desc, body, active="", video=False, head_extra="", sc
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <!-- Pre-built Tailwind CSS. If you add new Tailwind classes, styles.css must be rebuilt. -->
-<link rel="stylesheet" href="styles.css?v=53">
+<link rel="stylesheet" href="styles.css?v=54">
 {head_extra}
 </head>
 <body class="pb-[76px] md:pb-0 antialiased relative selection:bg-navyBlue selection:text-white font-sans {body_cls}">
@@ -160,7 +160,7 @@ def page(filename, titles, desc, body, active="", video=False, head_extra="", sc
 {FOOTER}
 {MOBILE_CTA}
 {scripts}
-<script src="site.js?v=53"></script>
+<script src="site.js?v=54"></script>
 <!-- AI Assistant Chat Widget -->
 <script src="https://app.aiassist.chat/widget.js" data-site-id="82ca7860-756f-42e5-a851-264dc3e4ab57" data-api-url="https://engine.aiassist.chat" async></script>
 </body>
@@ -591,12 +591,15 @@ def build_tour():
    Put the photos in a folder called "tour" next to this page and edit the list.
    Add, remove or rename rooms freely (e.g. a kids' corner, if the clinic has one). */
 window.TOUR = [
-  { src: 'tour/reception.jpg',     caption: { ar: 'الاستقبال',        en: 'Reception',          ku: 'پێشوازی' } },
-  { src: 'tour/waiting-area.jpg',  caption: { ar: 'صالة الانتظار',    en: 'Waiting area',       ku: 'هۆڵی چاوەڕوانی' } },
-  { src: 'tour/treatment-room.jpg',caption: { ar: 'غرفة العلاج',      en: 'Treatment room',     ku: 'ژووری چارەسەر' } },
-  { src: 'tour/sterilization.jpg', caption: { ar: 'غرفة التعقيم',     en: 'Sterilization room', ku: 'ژووری پاککردنەوە و بێگەردکردن' } },
-  { src: 'tour/xray.jpg',          caption: { ar: 'الأشعة الرقمية',   en: 'Digital X-ray',      ku: 'تیشکی دیجیتاڵ' } },
-  { src: 'tour/equipment.jpg',     caption: { ar: 'أحدث التجهيزات',   en: 'Modern equipment',   ku: 'نوێترین ئامێرەکان' } }
+  { src: 'tour/exterior.jpg', caption: { ar: 'المدخل الرئيسي', en: 'Main entrance', ku: 'دەروازەی سەرەکی' } },
+  { src: 'tour/entrance.jpg', caption: { ar: 'الاستقبال', en: 'Reception', ku: 'پێشوازی' } },
+  { src: 'tour/lobby.jpg', caption: { ar: 'صالة الانتظار', en: 'Waiting area', ku: 'هۆڵی چاوەڕوانی' } },
+  { src: 'tour/consult.jpg', caption: { ar: 'الاستشارة مع الطبيب', en: 'Consultation with the doctor', ku: 'ڕاوێژ لەگەڵ پزیشک' } },
+  { src: 'tour/teal.jpg', caption: { ar: 'غرفة العلاج', en: 'Treatment room', ku: 'ژووری چارەسەر' } },
+  { src: 'tour/treat2.jpg', caption: { ar: 'تخطيط العلاج الرقمي بجانب الكرسي', en: 'Digital treatment planning at the chair', ku: 'پلاندانانی دیجیتاڵی چارەسەر لە لای کورسی' } },
+  { src: 'tour/xray.jpg', caption: { ar: 'جهاز الأشعة الرقمية', en: 'Digital X-ray machine', ku: 'ئامێری تیشکی دیجیتاڵ' } },
+  { src: 'tour/imaging.jpg', caption: { ar: 'محطة الأشعة الرقمية', en: 'Digital X-ray station', ku: 'وێستگەی تیشکی دیجیتاڵ' } },
+  { src: 'tour/laptop.jpg', caption: { ar: 'مراجعة صور الأشعة الرقمية', en: 'Reviewing digital X-rays', ku: 'پشکنینی وێنەی تیشکی دیجیتاڵ' } }
 ];
 </script>'''
     body = page_header(t('جولة في <span class="text-deepBlue">العيادة</span>', 'Clinic <span class="text-deepBlue">Tour</span>', 'گەشتێک بە <span class="text-deepBlue">کلینیکدا</span>'),
